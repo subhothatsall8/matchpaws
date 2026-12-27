@@ -1,0 +1,174 @@
+{
+  "source": "https://doi.org/10.3886/E113224V1",
+  "license": "Data copyright 2007 American Economic Association, CC BY 4.0. Recency aggregates by MatchPaws.",
+  "n": 27820,
+  "train_n": 16692,
+  "test_n": 11128,
+  "segments": [
+    {
+      "key": "0-6",
+      "label": "0-6 months",
+      "train": {
+        "control_n": 4348,
+        "match_n": 2925,
+        "control_gifts": 125,
+        "match_gifts": 96,
+        "control_usd": 1.1950321987120516,
+        "match_usd": 1.4355555555555555,
+        "usd_delta": 0.2405233568435039,
+        "usd_ci": [
+          -0.2518138791754862,
+          0.732860592862494
+        ]
+      },
+      "test": {
+        "control_n": 2880,
+        "match_n": 1803,
+        "control_gifts": 77,
+        "match_gifts": 43,
+        "control_usd": 1.0954861111111112,
+        "match_usd": 0.8790904048807543,
+        "usd_delta": -0.21639570623035687,
+        "usd_ci": [
+          -0.7013028731486617,
+          0.2685114606879479
+        ]
+      }
+    },
+    {
+      "key": "7-12",
+      "label": "7-12 months",
+      "train": {
+        "control_n": 1971,
+        "match_n": 1346,
+        "control_gifts": 30,
+        "match_gifts": 24,
+        "control_usd": 0.9614408929477423,
+        "match_usd": 0.8766716196136701,
+        "usd_delta": -0.08476927333407214,
+        "usd_ci": [
+          -0.6926820193067676,
+          0.5231434726386234
+        ]
+      },
+      "test": {
+        "control_n": 1333,
+        "match_n": 921,
+        "control_gifts": 18,
+        "match_gifts": 22,
+        "control_usd": 0.986496624156039,
+        "match_usd": 1.8067318132464711,
+        "usd_delta": 0.8202351890904321,
+        "usd_ci": [
+          -0.4936622911529104,
+          2.1341326693337748
+        ]
+      }
+    },
+    {
+      "key": "13-24",
+      "label": "13-24 months",
+      "train": {
+        "control_n": 1722,
+        "match_n": 1128,
+        "control_gifts": 20,
+        "match_gifts": 17,
+        "control_usd": 0.5052264808362369,
+        "match_usd": 0.6382978723404256,
+        "usd_delta": 0.13307139150418867,
+        "usd_ci": [
+          -0.34061724598916293,
+          0.6067600289975403
+        ]
+      },
+      "test": {
+        "control_n": 1114,
+        "match_n": 803,
+        "control_gifts": 10,
+        "match_gifts": 14,
+        "control_usd": 0.5610412926391383,
+        "match_usd": 0.6911581569115816,
+        "usd_delta": 0.1301168642724433,
+        "usd_ci": [
+          -0.458038826220418,
+          0.7182725547653046
+        ]
+      }
+    },
+    {
+      "key": "25+",
+      "label": "25+ months",
+      "train": {
+        "control_n": 1937,
+        "match_n": 1315,
+        "control_gifts": 11,
+        "match_gifts": 8,
+        "control_usd": 0.16778523489932887,
+        "match_usd": 0.22053231939163498,
+        "usd_delta": 0.05274708449230611,
+        "usd_ci": [
+          -0.1746538512986438,
+          0.280148020283256
+        ]
+      },
+      "test": {
+        "control_n": 1382,
+        "match_n": 892,
+        "control_gifts": 7,
+        "match_gifts": 7,
+        "control_usd": 0.13748191027496381,
+        "match_usd": 0.26345291479820626,
+        "usd_delta": 0.12597100452324245,
+        "usd_ci": [
+          -0.15216117564498038,
+          0.4041031846914653
+        ]
+      }
+    }
+  ],
+  "selected_key": "0-6",
+  "selected_share": 0.42083033788641266,
+  "policies": {
+    "none": {
+      "usd": 0.7855746649115332,
+      "usd_delta": 0.0,
+      "usd_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "all": {
+      "usd": 0.9088062534296136,
+      "usd_delta": 0.12323158851808051,
+      "usd_ci": [
+        -0.23168359387016707,
+        0.4781467709063281
+      ]
+    },
+    "random": {
+      "usd": 0.8374342559458764,
+      "usd_delta": 0.05185959103434319,
+      "usd_ci": [
+        -0.09749948509112082,
+        0.20121866715980719
+      ]
+    },
+    "targeted": {
+      "usd": 0.6945087867414432,
+      "usd_delta": -0.09106587817008997,
+      "usd_ci": [
+        -0.2951295250678633,
+        0.11299776872768331
+      ]
+    }
+  },
+  "vs_random": {
+    "usd_delta": -0.14292546920443316,
+    "usd_ci": [
+      -0.31293045538036474,
+      0.027079516971498407
+    ]
+  },
+  "units": "Donor USD per mailed letter, including zeros and excluding sponsor funds.",
+  "limits": "One exploratory split. Approximate marginal 95% intervals condition on the trained rule and test mix. Sparse gifts and outliers limit precision. Equal offer share does not imply equal spend. No shelter revenue prediction."
+}

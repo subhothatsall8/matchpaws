@@ -34,7 +34,7 @@ for(const width of [360,1280]) test('sandbox '+width,async({page})=>{
  await page.getByLabel('Hosting').fill('-2')
  await expect(page.locator('aside').getByRole('status')).toContainText('Enter hosting')
  await page.getByLabel('Hosting').fill('10')
- await expect(page.locator('tbody tr').first()).toContainText('887.43')
+ await expect(page.locator('aside tbody tr').first()).toContainText('887.43')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
 })
 

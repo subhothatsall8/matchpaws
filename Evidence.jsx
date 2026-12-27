@@ -8,7 +8,7 @@ export default function Evidence(){
  const advice=r.range[0]>0?'Test vet care in a small trial':r.range[1]<0?'Pause vet care targeting':'Keep the simpler random offer'
  const valid=cost!=='' && Number(cost)>=0 && Number(cost)<=10000
  return <aside>
- <small>Simulated campaigns</small>
+ <small>Earlier fixed strategy · simulated campaigns</small>
  <h2>What if donor behavior changes?</h2>
  <p>Each monthly simulation assumes 1,000 active users with one visit each. The model targets vet care until the RM300 sponsor budget runs out.</p>
  <label>Audience<select value={scenario} onChange={e=>setScenario(e.target.value)}>{Object.keys(results).map(k=><option key={k}>{k}</option>)}</select></label>
@@ -25,5 +25,6 @@ export default function Evidence(){
  <details><summary>Why this suggestion?</summary><p>Compare donor gifts under both policies in the same simulated campaigns. If the middle 90% of differences are positive, try a small pilot. If that range is entirely negative, pause. Otherwise keep random offers. This rule illustrates a decision under assumptions, not a prediction of shelter revenue.</p></details>
  </section></aside>
 }
+
 
 

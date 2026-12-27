@@ -123,3 +123,26 @@ test('file-backed state survives process recreation',async t=>{
     } finally {await b.close()}
   }finally{rmSync(temp,{recursive:true,force:true})}
 })
+test('Sponsor round serializes competing final gifts and refunds',async t=>{
+ const {state,post}=await setup(t), s=await state()
+ const send=async cmd=>(await post(s,cmd,{},'/api/board')).body
+ assert.equal((await send({type:'new',cap:10,rev:0})).board.cap,10)
+ const r=await Promise.all([1,2].map(id=>send({type:'give',id,pet:1,rev:1})))
+ assert.equal(r.filter(a=>a.error).length,1)
+ const row=r[0].board.rows[0]
+ assert.match((await send({type:'give',id:3,pet:0,rev:2})).error,/exhausted/)
+ assert.equal((await send({type:'refund',id:row.id,rev:2})).board.rev,3)
+ assert.match((await send({type:'give',id:row.id,pet:2,rev:3})).error,/Duplicate/)
+ assert.match((await send({type:'refund',id:row.id,rev:3})).error,/reversed/)
+ assert.equal((await send({type:'give',id:4,pet:0,rev:3})).board.rev,4)
+})
+test('Rate limit, pause and invalid amounts',()=>{
+ const {start,update}=require('./board.mjs')
+ let b=start()
+ for(let i=1;i<=5;i++)b=update(b,{type:'give',id:i,pet:1,rev:b.rev},1000).board
+ assert.equal(b.rows.length,5)
+ assert.match(update(b,{type:'give',id:6,pet:1,rev:5},1000).error,/High activity/)
+ assert.match(update(b,{type:'new',cap:-10,rev:5}).error,/Invalid/)
+ b=update(b,{type:'pause',rev:5}).board
+ assert.match(update(b,{type:'give',id:6,pet:1,rev:6}).error,/paused/)
+})

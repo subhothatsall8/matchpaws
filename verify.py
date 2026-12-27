@@ -9,7 +9,8 @@ with tempfile.TemporaryDirectory() as folder:
         os.chdir(folder)
         exec(''.join(nb['cells'][1]['source']),{})
         exec(src,{})
-        for name in ['model.json','scenarios.json','real.json']:
+        for cell in nb['cells'][3:]:exec(''.join(cell['source']),{'__name__':'__main__'})
+        for name in ['model.json','scenarios.json','real.json','field.json','pet.json','adaptive.json','outreach.json']:
             assert json.load(open(name))==json.load(open(root/name))
     finally:
         os.chdir(root)

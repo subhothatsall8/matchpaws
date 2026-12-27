@@ -6,6 +6,7 @@ const {createServer} = require('node:http')
 const {readFileSync,realpathSync,statSync} = require('node:fs')
 const path = require('node:path')
 const token = () => randomBytes(32).toString('hex')
+const {start,update}=require('./board.mjs')
 const needs = ['Food','Vet care','Foster care']
 const ttl = 6*3600
 const mime = {'.zip':'application/zip','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.ico':'image/x-icon','.avif':'image/avif'}
@@ -51,6 +52,7 @@ function createApp({file=process.env.MATCHPAWS_DB||path.join(__dirname,'.matchpa
       sid TEXT PRIMARY KEY, csrf TEXT NOT NULL, expires INTEGER NOT NULL,
       pet TEXT, chosen TEXT CHECK(chosen IN ('Vet care','Food','Foster care'))
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS boards(sid TEXT PRIMARY KEY REFERENCES sessions(sid) ON DELETE CASCADE, data TEXT NOT NULL) STRICT;
     CREATE INDEX IF NOT EXISTS idx_expiry ON sessions(expires);
     CREATE TABLE IF NOT EXISTS gifts(
       sid TEXT REFERENCES sessions(sid) ON DELETE CASCADE NOT NULL,
@@ -134,7 +136,7 @@ function createApp({file=process.env.MATCHPAWS_DB||path.join(__dirname,'.matchpa
       if(!host || (external ? host!==external.host : !/^(?:localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host))) reject(403,'Unrecognized host.')
       const route=req.url.split('?')[0]
       if(!route.startsWith('/api/')) return asset(req,res,route)
-      if(!['/api/state','/api/gift','/api/reset'].includes(route)) reject(404,'Not found.')
+      if(!['/api/state','/api/gift','/api/reset','/api/board'].includes(route)) reject(404,'Not found.')
       const write=route!=='/api/state'
       if(req.method!==(write?'POST':'GET')) reject(405,'Method not allowed.')
       if((req.headers.origin && req.headers.origin!==(origin||'http://'+host))||req.headers['sec-fetch-site']==='cross-site') reject(403,'Use this site directly.')
@@ -144,15 +146,25 @@ function createApp({file=process.env.MATCHPAWS_DB||path.join(__dirname,'.matchpa
       const sid=(req.headers.cookie||'').split(';').map(p=>p.trim()).find(v=>v.startsWith(cookie+'='))?.slice(cookie.length+1)||''
       const result=transaction(()=>{
         const s=sql.existing.get(sid,now)
+        let retained
         if(write){
           if(!s||req.headers['x-csrf-token']!==s.csrf) reject(403,'Session changed. Please refresh.')
+          if(route==='/api/board'){
+            const row=db.prepare('SELECT data FROM boards WHERE sid=?').get(s.sid)
+            const b=row?JSON.parse(row.data):start()
+            const result=update(b,input,now*1000)
+            if(result.board!==b) db.prepare('INSERT OR REPLACE INTO boards VALUES(?,?)').run(s.sid,JSON.stringify(result.board))
+            return {state:result}
+          }
           if(route==='/api/gift') return {state:record(s,input,now)}
           if(Object.keys(input).length) reject(400,'Reset accepts no fields.')
+          retained=db.prepare('SELECT data FROM boards WHERE sid=?').get(sid)
           sql.remove.run(sid)
         } else if(s) return {state:current(sid,now)}
         if(sql.count.get().n>=10000) reject(429,'Sandbox capacity reached. Try again later.')
         const fresh=token()
         sql.create.run(fresh,token(),now+ttl)
+        if(retained)db.prepare('INSERT INTO boards VALUES(?,?)').run(fresh,retained.data)
         return {sid:fresh,state:current(fresh,now)}
       })
       if(result.sid) res.setHeader('Set-Cookie',cookie+'='+result.sid+'; HttpOnly; SameSite=Strict; Path=/; Max-Age='+ttl+(secure?'; Secure':''))

@@ -1,3 +1,4 @@
+import Studio from './Studio.jsx'
 import '@astryxdesign/core/reset.css'
 import '@astryxdesign/core/astryx.css'
 import {Theme} from '@astryxdesign/core/theme'
@@ -60,18 +61,20 @@ function App(){
  }
  const pet=name.trim()||'a rescue cat'
  const need=['A meal','Vet care','Foster care'][needs.indexOf(match)]
+ const [ms,language]=useState(false),[lite,power]=useState(!!navigator.connection?.saveData)
  const [menu,openMenu]=useState(false)
  return <main id="home"><a className="skip" href="#demo">Skip to simulator</a>
 
  <header><a className="brand" href="#home"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" fill="currentColor"><ellipse cx="5" cy="17" rx="4" ry="5"/><ellipse cx="14" cy="9" rx="4" ry="6"/><ellipse cx="25" cy="9" rx="4" ry="6"/><ellipse cx="35" cy="17" rx="4" ry="5"/><path d="M20 17C12 17 0 35 12 35Q20 32 28 35C40 35 28 17 20 17"/></svg>MatchPaws</a>
  <button className="menu" aria-expanded={menu} aria-controls="site-nav" onClick={()=>openMenu(!menu)}>{menu?'Close':'Menu'}</button>
- <nav id="site-nav" data-open={menu} onClick={()=>openMenu(false)}><a href="#demo">Simulator</a><a href="#research">Research</a><a href="#pilot">Shelter pilot</a></nav>
- <a className="outline" href="#help">Help a shelter</a></header>
+ <nav id="site-nav" data-open={menu} onClick={()=>openMenu(false)}><a href="#sponsor">Sponsor dashboard</a><a href="#demo">Simulator</a><a href="#research">Research</a><a href="#pilot">Shelter pilot</a></nav>
+ <button className="switch" onClick={()=>language(!ms)}>{ms?"EN":"BM"}</button><button className="switch" onClick={()=>power(!lite)}>{lite?"3D":"Lite"}</button></header>
  <section className="hero"><section className="copy">
  <h1>{need} <br/>for {pet}</h1>
- <p>See how a sponsor doubles your simulated RM10 gift to RM20.</p>
- <HStack gap={3}><a className="primary" href="#demo">Try the simulator</a><a className="under" href="#research">Read the study</a></HStack>
- </section><Milo/></section>
+ <p>{ms?'Pilih siapa yang menerima padanan RM10. Simulasi sahaja.':'Three rescues. One sponsor. Where should the next RM10 go?'}</p>
+ <HStack gap={3}><a className="primary" href="#sponsor">{ms?"Buka papan pemuka":"Open dashboard"}</a><a className="under" href="#demo">Try the simulator</a></HStack>
+ </section>{lite?<figure className="mascot"><img src="./milo.png" alt="Milo"/></figure>:<Milo/>}</section>
+ <Studio api={online?api:null} csrf={state.csrf} ms={ms}/>
  <section id="demo" tabIndex={-1} className="unit"><h2>Which gift should the sponsor match?</h2>
  <p>Pick a need before your first gift. The sponsor matches it once. No payment is taken.</p>
  <div className="controls"><label>Rescue pet<input maxLength={30} value={name} disabled={busy||locked} onChange={e=>rename(e.target.value)}/></label>

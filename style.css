@@ -150,3 +150,30 @@ main :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 main button:enabled:active,main a:active{outline:2px solid var(--gold);outline-offset:2px}
+main .switch,.studio button{font:inherit;font-size:.92rem;color:var(--ink);border:var(--edge);background:transparent;cursor:pointer;border-radius:var(--curve);padding:.65rem .9rem;min-height:2.8rem}
+main .switch:hover,.studio button:enabled:hover{border-color:var(--gold)}
+.studio>small,.studio .pick,.studio .candidate strong,.studio .metrics strong:first-child{color:var(--gold)}
+.studio>small{margin-bottom:1rem}
+.studio h3,.studio .metrics strong{font:400 clamp(1.65rem,3vw,2.45rem)/1.2 var(--font-display)}
+.studio .candidate{display:grid;grid-template-columns:1.1fr 1fr repeat(4,.85fr) 1.25fr auto;align-items:end;gap:1rem;border-block-start:var(--edge);padding:1rem 0}
+.studio .candidate strong{font-size:1.5rem;min-height:3rem;padding-top:.15rem}
+.studio label{font-size:.88rem;color:var(--muted)}
+.studio input,.studio select{padding:0 .6rem;color:var(--ink)}
+.studio .choices,.studio .line,.studio .metrics{display:flex;gap:.8rem;align-items:end;flex-wrap:wrap;margin:1.2rem 0}
+.studio .choices input{max-width:10rem}
+.studio .choices button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.studio .line{border-top:var(--edge);justify-content:space-between;align-items:center;padding-top:.8rem}
+.studio .metrics{justify-content:space-between;gap:1rem}
+.studio .metrics strong{min-width:6rem}
+.studio #ledger{background:var(--surface);padding:clamp(1rem,4vw,2.75rem);margin:2.5rem 0;border-radius:var(--curve)}
+.studio progress{accent-color:var(--gold);width:100%;height:.7rem;margin-top:1rem}
+.studio .pick{font-size:1.1rem;font-weight:500}
+.studio details{border-top:var(--edge);padding:1rem 0}
+.studio summary{cursor:pointer}
+.studio .choices a{align-self:end}
+.studio p{max-width:78ch}
+@media(max-width:68rem){.studio .candidate{grid-template-columns:repeat(4,minmax(0,1fr))}header{gap:.65rem}}
+@media(max-width:42rem){.studio .candidate{grid-template-columns:repeat(2,minmax(0,1fr))}.studio .choices{gap:.5rem}.studio button{font-size:.85rem;padding:.6rem}.studio .metrics{display:grid;grid-template-columns:1fr 1fr}main .switch{padding:.4rem}header nav{flex-wrap:wrap}header{gap:.45rem}main .brand{margin-right:auto}main .menu{margin:0}.copy .under{display:flex;margin:.6rem 0}}
+main .studio button.primary:enabled{background:var(--gold);color:var(--paper)}
+.studio .candidate:has(.primary) h3{color:var(--gold)}
+.studio .candidate input,.studio .candidate select{font-size:1rem}
