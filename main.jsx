@@ -1,3 +1,15 @@
+import '@astryxdesign/core/reset.css'
+import '@astryxdesign/core/astryx.css'
+import {Theme} from '@astryxdesign/core/theme'
+import {Button} from '@astryxdesign/core/Button'
+import {HStack,VStack} from '@astryxdesign/core/Layout'
+import {themes,defaultThemeSlug} from './src/astryx-themes'
+import '@fontsource/instrument-serif/latin-400.css'
+import '@fontsource-variable/geist'
+import {Basket} from '@lucasmarkes/hairline/react'
+import Milo from './Milo.jsx'
+import './tokens.css'
+import './base.css'
 import React,{useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import Evidence from './Evidence.jsx'
@@ -12,31 +24,22 @@ async function api(action,data,csrf){
  if(!res.ok)throw Error(result.error||'Try reloading this page.')
  return result
 }
-function Portrait(){
- return <svg aria-hidden="true" viewBox="0 0 330 240" className="cat">
- <circle cx="170" cy="144" r="122" fill="#ffd174"/>
- <path fill="#fa9163" stroke="#242e38" strokeWidth="5" strokeLinejoin="round" d="M68 244Q41 217 58 163L38 39Q35 20 57 31L133 75Q165 66 202 75L271 27Q291 17 286 46L273 159Q295 211 265 245"/>
- <path fill="#933e36" d="M62 56L108 87L72 109ZM266 52L225 86L260 107Z"/>
- <path fill="#fff5df" d="M77 240Q70 186 112 171Q151 161 154 105Q167 84 178 107Q180 164 220 170Q259 185 254 240"/>
- <g fill="#263039"><ellipse cx="114" cy="147" rx="9" ry="14"/><ellipse cx="218" cy="147" rx="9" ry="14"/><path d="M153 175Q166 168 179 175L166 188Z"/></g>
- <path fill="none" stroke="#263039" strokeWidth="4" strokeLinecap="round" d="M166 185Q156 207 143 190M166 185Q175 208 190 190M90 179L22 169M90 190L27 204M240 179L309 169M240 190L303 204"/>
- <path fill="#ffede6" d="M27 96q-24-24-26-5t26 35q34-17 25-32t-25 2"/>
- </svg>
-}
 function Study(){
  const [pool,setPool]=useState(false)
  const arm=pool?study:study.one_to_one
  const sample=pool?study.match:arm
+ const usd=x=>x.toFixed(3)
  const rate=x=>(x.rate*100).toFixed(2)+'%'
  return <section className="study" id="research">
- <small>FIELD EVIDENCE / 50,083 PRIOR DONORS</small>
+ <small>50,083 letters sent to past donors</small>
  <h2>Did a match bring in more donors?</h2>
- <p>Karlan & List randomized US fundraising letters. Compare our offer with the wider experiment.</p>
+ <p>In a US study, Karlan and List randomly assigned donors to receive letters with or without a matching offer.</p>
  <div className="tabs">{['1:1 match','All match ratios'].map((label,i)=><button key={label} aria-pressed={pool===!!i} onClick={()=>setPool(!!i)}>{label}</button>)}</div>
- <div className="compare"><div>{[study.control,sample].map((a,i)=><div className="row" key={i}><b>{i?'Offer':'No offer'} · {rate(a)}</b> <span>{a.gifts} / {a.n.toLocaleString('en-US')}</span><div className="track"><div style={{width:a.rate*3000+'%'}}/></div></div>)}</div>
+ <div className="compare" aria-live="polite"><div>{[study.control,sample].map((a,i)=><div className="row" key={i}><b>{i?'With a match':'No match'} {rate(a)}</b> <span>{a.gifts} / {a.n.toLocaleString('en-US')}</span><div className="track"><div style={{width:a.rate*3000+'%'}}/></div></div>)}</div>
  <div><strong>{arm.extra_per_1000.toFixed(1)} extra donors per 1,000</strong><p>95% interval for the difference: {arm.ci_pp.map(x=>(x*10).toFixed(1)).join(' to ')} per 1,000.</p></div></div>
- <p>{pool?'The pooled result mixes several ratios. Do not use it to forecast a 1:1 campaign.':'The interval includes zero. Pilot the offer before committing a larger budget.'} This study did not compare animal needs or test Malaysian online giving.</p>
- <a href={study.source} target="_blank" rel="noreferrer">Karlan & List (2007) · Data source ↗</a>
+ <p className="amount"><b>Donor dollars per letter</b> {usd(study.control.usd_per_letter)} without a match, {usd(sample.usd_per_letter)} with an offer. The estimated gain was USD {usd(arm.usd_delta)} per letter (approximate 95% interval {arm.usd_ci.map(usd).join(' to ')}). That interval includes zero.</p>
+ <p>{pool?'The pooled result mixes several ratios. More responses alone do not establish a revenue gain.':'The result is consistent with no change. A shelter could test the offer on a small scale first.'} This study did not compare animal needs or test Malaysian online giving.</p>
+ <a href={study.source} target="_blank" rel="noreferrer">Karlan & List (2007) replication data</a>
  </section>
 }
 function App(){
@@ -55,22 +58,53 @@ function App(){
    else set(old=>old.paid.includes(need)?old:{paid:[...old.paid,need],donor:old.donor+10,sponsor:match===need?10:old.sponsor})
   }catch(e){warn(e.message+' Reload to check the ledger.')}finally{wait(false)}
  }
- return <main>
- <header><b>Match<span>Paws</span></b><a href="#research">View research ↓</a></header>
- <section className="hero"><div><small>RESCUE FUND · PAYMENT SIMULATOR</small>
- <h1>Double a gift<br/>for {name.trim()||'a rescue'}.</h1>
- <p>One sponsor has RM10 to match a gift. Choose the need, then try giving. No money moves.</p></div><Portrait/></section>
+ const pet=name.trim()||'a rescue cat'
+ const need=['A meal','Vet care','Foster care'][needs.indexOf(match)]
+ const [menu,openMenu]=useState(false)
+ return <main id="home"><a className="skip" href="#demo">Skip to simulator</a>
+
+ <header><a className="brand" href="#home"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" fill="currentColor"><ellipse cx="5" cy="17" rx="4" ry="5"/><ellipse cx="14" cy="9" rx="4" ry="6"/><ellipse cx="25" cy="9" rx="4" ry="6"/><ellipse cx="35" cy="17" rx="4" ry="5"/><path d="M20 17C12 17 0 35 12 35Q20 32 28 35C40 35 28 17 20 17"/></svg>MatchPaws</a>
+ <button className="menu" aria-expanded={menu} aria-controls="site-nav" onClick={()=>openMenu(!menu)}>{menu?'Close':'Menu'}</button>
+ <nav id="site-nav" data-open={menu} onClick={()=>openMenu(false)}><a href="#demo">Simulator</a><a href="#research">Research</a><a href="#pilot">Shelter pilot</a></nav>
+ <a className="outline" href="#help">Help a shelter</a></header>
+ <section className="hero"><section className="copy">
+ <h1>{need} <br/>for {pet}</h1>
+ <p>See how a sponsor doubles your simulated RM10 gift to RM20.</p>
+ <HStack gap={3}><a className="primary" href="#demo">Try the simulator</a><a className="under" href="#research">Read the study</a></HStack>
+ </section><Milo/></section>
+ <section id="demo" tabIndex={-1} className="unit"><h2>Which gift should the sponsor match?</h2>
+ <p>Pick a need before your first gift. The sponsor matches it once. No payment is taken.</p>
  <div className="controls"><label>Rescue pet<input maxLength={30} value={name} disabled={busy||locked} onChange={e=>rename(e.target.value)}/></label>
  <label>Match offer<select value={match} disabled={busy||locked} onChange={e=>choose(e.target.value)}>{needs.map(n=><option key={n}>{n}</option>)}</select></label>
- <div><b>{online?'Server ledger':'Practice mode'}</b><br/>{online?'One match per demo session.':'Local only · Refresh clears gifts.'}</div></div>
+ <div><b>{online?'Server ledger':'Practice mode'}</b><br/>{online?'Gifts stay in this session.':'Reload to start over.'}</div></div>
  {(invalid||error)&&<p role="alert">{error||'Enter a pet name without markup.'}</p>}
- <div className="grid">{needs.map((n,i)=><article key={n} className={match===n?'active':''}>
- <small>{state.paid.includes(n)?'RECORDED':match===n?'2× SPONSOR MATCH':'DIRECT GIFT'}</small><h2>{n}</h2>
- <p>{['A bowl of food','A clinic visit','A temporary home'][i]}</p>
- <button disabled={busy||state.paid.includes(n)||invalid||(online&&!state.csrf)} onClick={()=>act(n)}>{state.paid.includes(n)?'Gift recorded':match===n?'Give RM10 → RM20':'Give RM10'}</button>
+ <div className="grid">{needs.map((n,i)=><article key={n} aria-label={n} className={match===n?'active':''}>
+ <h3>{n}</h3>
+ <p>{['A meal for','A checkup for','Temporary care for'][i]} {pet}</p>
+ <small>{match===n?(state.sponsor?'Sponsor added RM10':'Sponsor adds RM10'):'No sponsor match'}</small>
+ <button aria-label={(state.paid.includes(n)?'Gift recorded':'Give RM10')+' for '+n} disabled={busy||state.paid.includes(n)||invalid||(online&&!state.csrf)} onClick={()=>act(n)}>{state.paid.includes(n)?'Gift recorded':'Give RM10'}</button>
  </article>)}</div>
- <footer aria-live="polite"><div>Donors RM{state.donor} + Sponsor RM{state.sponsor}<h2>Total RM{state.donor+state.sponsor}</h2></div><button disabled={busy} onClick={()=>act(null)}>Reset demo</button></footer>
+ <footer aria-live="polite"><dl className="receipt">
+ <dt>Your gifts</dt><dd>RM{state.donor}</dd>
+ <dt>Sponsor match</dt><dd>RM{state.sponsor}</dd>
+ <dt>Total </dt><dd>RM{state.donor+state.sponsor}</dd></dl><Button label="Reset demo" size="lg" variant="secondary" isDisabled={busy} onClick={()=>act(null)}/></footer>
+ </section>
+ <section className="pilot" id="help">
+ <Basket aria-label="Interactive illustration of a donation basket" className="basket" play={false}/>
+ <VStack gap={4}>
+ <h2>Give directly to a shelter</h2>
+ <p>PAWS Malaysia explains how to donate and request a receipt on its own site. We have no partnership with PAWS. We don’t track or match those gifts.</p>
+ <a className="under" href="https://www.paws.org.my/donate/" target="_blank" rel="noreferrer">Visit PAWS Malaysia</a>
+ </VStack></section>
  <Study/><Evidence/>
+ <section id="pilot" className="unit"><h2>Plan a shelter pilot</h2>
+ <p>No shelter has signed on yet. We have no verified donations to report.</p>
+ <details><summary>What the shelter controls</summary><p>The shelter keeps its own checkout and records. It approves the sponsor limit and can pause the trial at any time.</p></details>
+ <a className="primary" href="./pilot.zip" download="MatchPaws-pilot.zip">Download the pilot kit</a>
+ </section>
+ <nav className="end"><a href="#home">Back to top</a><a href="https://github.com/subhothatsall8/matchpaws">Source</a><a href="https://www.kaggle.com/code/subhothatsall8/matchpaws-donation-matching">Kaggle notebook</a></nav>
  </main>
 }
-createRoot(document.getElementById('root')).render(<App/>)
+createRoot(document.getElementById('root')).render(<Theme theme={themes[defaultThemeSlug]}><App/></Theme>)
+
+

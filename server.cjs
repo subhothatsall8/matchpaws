@@ -8,7 +8,7 @@ const path = require('node:path')
 const token = () => randomBytes(32).toString('hex')
 const needs = ['Food','Vet care','Foster care']
 const ttl = 6*3600
-const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.ico':'image/x-icon','.avif':'image/avif'}
+const mime = {'.zip':'application/zip','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.ico':'image/x-icon','.avif':'image/avif'}
 class Rejected extends Error {
   constructor(status, message) { super(message); this.status=status }
 }
@@ -174,3 +174,4 @@ if(require.main===module){
     console.log('MatchPaws sandbox listening on port',app.address().port)
   })
 }
+

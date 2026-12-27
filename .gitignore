@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.sqlite*
+.env*
+__pycache__/
+test-results/
+MatchPaws.html

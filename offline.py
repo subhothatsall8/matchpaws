@@ -1,0 +1,15 @@
+from pathlib import Path
+import re,base64,mimetypes
+d=Path('dist')
+def uri(name):
+    p=d/name
+    return 'data:'+(mimetypes.guess_type(str(p))[0] or 'application/octet-stream')+';base64,'+base64.b64encode(p.read_bytes()).decode()
+html=(d/'index.html').read_text()
+html=re.sub(r'<script [^>]+></script>','',html)
+css=next(d.glob('assets/index*.css')).read_text(encoding='utf8')
+css=re.sub(r'url\(["\x27]?(?:\./)?([\w.-]+\.woff2?)["\x27]?\)',lambda m:'url('+uri('assets/'+m[1])+')',css)
+html=re.sub(r'<link [^>]+>',lambda m:'<style>'+css+'</style>',html)
+js=next(d.glob('assets/index*.js')).read_text(encoding='utf8')
+assert len(list(d.glob('assets/*.js')))==1
+js=js.replace('./pilot.zip',uri('pilot.zip')).replace('./milo.png',uri('milo.png')).replace('</script','<\\/script')
+Path('MatchPaws.html').write_text(html.replace('</body>','<script type="module">'+js+'</script></body>'),encoding='utf8')
