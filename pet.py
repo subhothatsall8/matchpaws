@@ -9,8 +9,11 @@ def pet_benchmark():
     from pathlib import Path
     from collections import defaultdict, Counter
     explicit = os.environ.get('MP_PET_CSV')
-    paths = [Path(explicit)] if explicit else list(Path('/kaggle/input').glob(
-        '**/petfinder-adoption-prediction/train/train.csv'))
+    base=Path('/kaggle/input')
+    suffix='petfinder-adoption-prediction/train/train.csv'
+    # Avoid a recursive scan of the image mounts.
+    paths=[Path(explicit)] if explicit else [
+        f for prefix in ('','*/','*/*/','*/*/*/') for f in base.glob(prefix+suffix)]
     if len(paths) != 1 or not paths[0].is_file():
         raise FileNotFoundError('Attach petfinder-ai-fur-good or set MP_PET_CSV to its adoption train.csv')
     cuts = [2, 5, 11, 35, 255]
