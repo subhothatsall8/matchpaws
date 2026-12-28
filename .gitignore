@@ -5,3 +5,7 @@ dist/
 __pycache__/
 test-results/
 MatchPaws.html
+.wrangler/
+dist-edge/
+*.log
+*.url

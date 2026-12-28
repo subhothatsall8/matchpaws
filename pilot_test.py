@@ -15,8 +15,9 @@ with TemporaryDirectory() as tmp:
         return reconcile(out)
     result=run()
     assert result['net_sen']==dict(donor=1800,sponsor=1000) and result['verified_revenue'] is None
-    for case in [dict(g=gift+'\n'+gift),dict(b=credit+'\n'+credit),dict(b=credit[:-1]+'1'),dict(g=gift.replace('MYR','USD')),dict(g=gift.replace('settled','pending')),dict(consent_ref='PENDING'),dict(cap_sen=999),dict(g=gift.replace('FAKE','OTHER')),dict(b='')]:
+    assert result["breakdown_sen"]["donor"]==dict(gross_sen=2000,fee_sen=50,refund_sen=100,reversal_sen=50)
+    for case in [dict(b=credit.replace('01-13','01-11')),dict(consent_ref='pending'),dict(g=gift.replace('2000,50','2000,1950')),dict(g=gift+'\n'+gift),dict(b=credit+'\n'+credit),dict(b=credit[:-1]+'1'),dict(g=gift.replace('MYR','USD')),dict(g=gift.replace('settled','pending')),dict(consent_ref='PENDING'),dict(cap_sen=999),dict(g=gift.replace('FAKE','OTHER')),dict(b='')]:
         try: run(**case)
         except ValueError: continue
         raise AssertionError('invalid case accepted')
-    print('10 synthetic checks passed. No real proceeds.')
+    print('13 synthetic checks passed. No real proceeds.')

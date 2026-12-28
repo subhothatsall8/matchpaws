@@ -25,3 +25,11 @@ Open the sponsor dashboard. Change the simulated trial counts or a pet age, comp
 Attach the official petfinder-ai-fur-good competition input on Kaggle. For local builds set MP_PET_CSV to the extracted petfinder-adoption-prediction/train/train.csv before running notebook.py and verify.py. Seven JSON artifacts are compared. No raw database is included. PetFinder.my supplied the historical adoption data. field_build.py and outreach_build.py verify anonymous counts against the AEA file used in process_real.py. Historical outreach and randomized match results overlap and must not be counted as independent trials.
 
 For usability testing invite consenting volunteers in your own community. Ask each to find the recommended recipient, change the audience, match once, identify both contributions and reverse it. Record only aggregate completion, elapsed times, failed steps and comprehension with permission. A usability study cannot establish fundraising uplift.
+
+## Cloudflare Workers rehearsal deployment
+
+The free-tier configuration uses a SQLite-backed Durable Object per session, a 100 request/minute per-IP edge limiter, same-origin API and secure six-hour session cookies. The React build and API must be on the same origin. GitHub Pages stays in practice mode. No external payment provider is connected. Use fictional data. Do not use these isolated session balances to authorize real spending.
+
+From PowerShell with Node 24, npm ci and then ./edge-build.ps1. Run npx wrangler@4.177.0 dev --local --port 8793 and node edge-test.mjs in a second terminal. For permanent deployment use a signed-in Workers Free account, check the destination with npx wrangler@4.177.0 whoami and run npx wrangler@4.177.0 deploy. Check node edge-test.mjs https://YOUR-WORKER-HOST using a fresh test session. A temporary account must be claimed before its deadline. Never commit claim links or .wrangler files.
+
+[15-minute shelter exercise](pilot/rehearsal.md) | [Private review checklist](pilot/review.md)

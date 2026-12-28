@@ -41,7 +41,7 @@ export default function Studio({api,csrf,ms}){
    try{
      const cmd={type,rev:b.rev,...fields}
      const result=api?await api('board',cmd,csrf):available?await navigator.locks.request(key,()=>local(cmd)):local(cmd)
-     set(prev=>prev.rev>result.board.rev?prev:result.board)
+     set(prev=>!api&&prev.rev>result.board.rev?prev:result.board)
      say(result.error||({give:t('Gift matched.','Padanan direkod.'),refund:t('Reversed. Credit restored.','Kredit dipulangkan.'),new:t('New round started.','Pusingan baharu.')}[type]||''))
    }catch(e){say(e.message)}
    finally{busy(false)}
@@ -49,6 +49,7 @@ export default function Studio({api,csrf,ms}){
  useEffect(()=>{
    if(api&&!csrf)return
    action('read')
+   if(api)return
    function refresh(e){if(e.key===key&&e.newValue)set(JSON.parse(e.newValue))}
    window.addEventListener('storage',refresh)
    return ()=>window.removeEventListener('storage',refresh)
@@ -91,7 +92,7 @@ export default function Studio({api,csrf,ms}){
  <section className="choices"><label>{t('Monthly RM','RM sebulan')}<input type="number" value={cap} onChange={e=>limit(e.target.value)}/></label><label>{t('Months','Bulan')}<input type="number" value={months} onChange={e=>term(e.target.value)}/></label>
  <strong>{valid(cap,10,3000)&&+cap%10===0&&valid(months,1,12)?'RM'+cap*months+' / '+months+' mo':'RM10–3000 × 1–12'}</strong>
  <button disabled={blocked||!valid(cap,10,3000)||+cap%10!==0} onClick={()=>{action('new',{cap:+cap});num(1)}}>{t('Clear round & set monthly cap','Kosongkan dan tetapkan had')}</button></section></details>
- <small>{t('Rehearsal only. A new round clears this ledger. Export first. Browser records can be edited locally. No identity or payment verification.','Simulasi sahaja. Eksport sebelum memulakan pusingan baru. Rekod boleh diubah. Tiada pengesahan bayaran.')}</small>
+ <small>{api?t('Server rehearsal. Use fictional data only. Each session lasts up to six hours. Reset clears the board. No payments.','Simulasi pelayan. Data rekaan sahaja. Sesi sehingga enam jam. Tetapan semula mengosongkan papan. Tiada bayaran.'):t('Rehearsal only. A new round clears this ledger. Export first. Browser records can be edited locally. No identity or payment verification.','Simulasi sahaja. Eksport sebelum memulakan pusingan baru. Rekod boleh diubah. Tiada pengesahan bayaran.')}</small>
  </section>
  <details id="proof"><summary>Adaptive trial results · 300 runs per audience</summary>
  <p>Separate simulated pilots, then 1,000 new visits with RM300 per policy. When evidence is weak, use random offers. Figures show donor RM without sponsor money.</p>
