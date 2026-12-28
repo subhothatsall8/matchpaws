@@ -177,3 +177,9 @@ main .switch:hover,.studio button:enabled:hover{border-color:var(--gold)}
 main .studio button.primary:enabled{background:var(--gold);color:var(--paper)}
 .studio .candidate:has(.primary) h3{color:var(--gold)}
 .studio .candidate input,.studio .candidate select{font-size:1rem}
+.studio .allocation label{display:grid;grid-template-columns:4rem 1fr 4rem;align-items:center;gap:.5rem;padding:.4rem 0}
+.studio .allocation progress{margin:0}
+.studio .allocation strong{text-align:right;color:var(--ink)}
+.studio .eventRow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:1rem 0;border-top:var(--edge);gap:.8rem}
+.studio .eventRow small{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
+.studio .roundReport summary{color:var(--gold)}

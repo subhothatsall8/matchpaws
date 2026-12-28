@@ -35,7 +35,7 @@ for(const width of [1280,360,320])test('sponsor '+width,async({page,context})=>{
  expect(require('fs').readFileSync(await dl.path(),'utf8')).toContain('1,Luna,0,0')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
  if(width===1280){
- await page.locator('#ledger summary').click()
+ await page.locator('#ledger summary').last().click()
  await page.getByLabel('Monthly RM').fill('10')
  await page.getByText('Clear round',{exact:false}).first().click()
  await expect(page.locator('.metrics')).toContainText('RM10')

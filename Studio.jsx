@@ -1,3 +1,4 @@
+import RoundHistory from './RoundHistory.jsx'
 import React,{useState,useEffect} from 'react'
 import pet from './pet.json'
 import field from './field.json'
@@ -72,6 +73,7 @@ export default function Studio({api,csrf,ms}){
  <button disabled={blocked||!ok||!left||b.paused||!valid(ref,1,9999)} className={lead===i?'primary':''} onClick={()=>action('give',{id:+ref,pet:i})}>{t('Match','Padan')} RM10</button>
  </section>)}
  <p className="pick" role="status">{!ok?t('Check ages (0–255 months), visitors (1–100,000) and gift counts.','Semak umur, pelawat dan derma.'):b.paused?t('Matching paused','Padanan dijeda'):left===0?t('Budget exhausted','Bajet habis'):lead<0?t('No clear gain. Run a randomized trial.','Tiada kesan jelas. Jalankan ujian rawak.'):t('Suggested match: ','Cadangan: ')+names[lead]+' · '+t('priority score ','skor ')+scores[lead].priority.toFixed(4)}</p>
+ <RoundHistory board={b} names={names} t={t} blocked={blocked} refund={id=>action('refund',{id})}/>
  <details><summary>{t('How the ranking works','Cara keutamaan dikira')}</summary>
  <p>PetFinder.my historical listings estimate the chance of no recorded adoption in 100 days. We multiply this risk by the positive part of a conservative response estimate from the trial you entered. Add one success and one failure per arm, then subtract 1.96 standard errors from the rate difference. This ranking is a heuristic. A person decides where to match.</p>
  <p>{pet.n.toLocaleString('en-US')} single animals · {pet.groups} rescue accounts · grouped AUC {pet.auc.toFixed(3)} ({pet.auc_ci.map(x=>x.toFixed(3)).join(' – ')}) · age alone {pet.age_auc.toFixed(3)}. Waiting time cannot predict whether someone will give.</p></details>

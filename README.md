@@ -33,3 +33,9 @@ The free-tier configuration uses a SQLite-backed Durable Object per session, a 1
 From PowerShell with Node 24, npm ci and then ./edge-build.ps1. Run npx wrangler@4.177.0 dev --local --port 8793 and node edge-test.mjs in a second terminal. For permanent deployment use a signed-in Workers Free account, check the destination with npx wrangler@4.177.0 whoami and run npx wrangler@4.177.0 deploy. Check node edge-test.mjs https://YOUR-WORKER-HOST using a fresh test session. A temporary account must be claimed before its deadline. Never commit claim links or .wrangler files.
 
 [15-minute shelter exercise](pilot/rehearsal.md) | [Private review checklist](pilot/review.md)
+
+## Review a simulated sponsor round
+
+Open the sponsor dashboard and choose **Review matches and refunds** below the five recent gifts. Search by exact reference to reverse an older match. The allocation bars and event balances always cover the entire current round. Export all events before clearing the round. Tied timestamps suppress intermediate balances. Only simulated gifts and refunds are included. There is no bank verification, immutable audit log or recovery after reset.
+
+Run `node audit-test.mjs` for budget consistency checks. Run `npx playwright test audit.spec.cjs --workers=2` for phone and desktop checks. The design draws on the public discussion of replay and constrained matching in [PawDays](https://www.kaggle.com/code/ericzdy/pawdays-matching-care-days-for-long-wait-pets) and [Matchlight R3](https://www.kaggle.com/code/zaifei27/matchlight-r3-auditable-shelter-sponsor-matching). The implementation uses MatchPaws round records.
