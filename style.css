@@ -189,3 +189,235 @@ header .locale:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 :lang(ms) header nav{flex-wrap:wrap}
 @media(max-width:68rem){header{flex-wrap:wrap}header nav{flex-wrap:wrap}}
 @media(max-width:32rem){header .locale{margin-left:auto}header .brand{flex:1 0 55%}header nav{flex-basis:100%}}
+.campaign{border-block:var(--edge);margin:2rem 0;padding:2rem 0;overflow-wrap:anywhere}
+.campaign .report{padding:clamp(.85rem,3vw,2rem);background:var(--surface);border:var(--edge);border-radius:var(--curve);margin-block:2rem}
+.campaign h2{font-size:clamp(2.1rem,5vw,4rem)}
+.campaign h3{margin-top:1.5rem}
+.campaign img{max-height:13rem;max-width:100%;border-radius:var(--curve)}
+.campaign label,.campaign select,.campaign input,.campaign button{min-width:0;max-width:100%}
+.campaign button{height:auto;white-space:normal}
+.campaign .statement{display:grid;gap:1rem;margin-block:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+.campaign meter{margin-inline:.5rem}
+.campaign .scroll{overflow:auto}
+.campaign .scroll td{white-space:nowrap}
+.campaign progress{accent-color:var(--gold);width:100%}
+.guard{padding-inline-start:1rem;border-inline-start:solid .2rem var(--gold)}
+:focus-visible{outline:solid .18rem var(--gold);outline-offset:.18rem}
+@media print{
+ body,main,.campaign .report{background:white!important;color:black!important}
+ main>:not(#sponsor),#sponsor>:not(#campaign),#campaign>:not(.report),.report button,.report a{display:none!important}
+ .report *{color:black!important;overflow:visible!important}
+ .report table{font-size:9pt;min-width:0!important}
+ .report .choices{display:flex!important}
+}
+
+.campaign .statement small{display:block;font-weight:400}
+@media(max-width:50rem){.campaign .choices label{flex:1 1 9rem}.campaign .choices button{max-width:100%}}
+.hero h1,.campaign h3,.campaign p{overflow-wrap:anywhere}
+.campaign nav.choices a,.campaign a[download]{color:var(--gold);text-decoration:underline;text-underline-offset:.22em}
+.campaign label{min-width:0}
+.campaign input,.campaign select,.campaign img{max-width:100%}
+#benchmark table{font-variant-numeric:tabular-nums}
+#gift,#shelter,#pledge,#review,#benchmark{scroll-margin-top:6rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Grove campaign theme. Keep the original document hierarchy and print workflow. */
+@media screen{
+html:has(.grove),body:has(.grove),.grove{
+ --paper:rgb(252 249 241);--surface:rgb(255 254 249);--ink:rgb(23 62 48);--body:rgb(51 76 63);
+ --muted:rgb(77 98 85);--rule:rgb(207 217 202);--field:rgb(120 141 125);
+ --gold:rgb(26 89 64);--gold-hover:rgb(16 62 47);--rust:rgb(178 70 33);--lime:rgb(222 236 169);
+ --leaf:rgb(235 240 224);--peach:rgb(255 222 183);--curve:.85rem;--edge:.0625rem solid var(--rule);
+ --color-paper:var(--paper);--color-accent:var(--rust);--color-ink:var(--ink);--color-muted:var(--muted);
+ color-scheme:light;background:var(--paper);color:var(--ink)
+}
+.grove{width:min(89%,76rem);font-size:1rem}
+.grove header{padding-block:1.05rem;gap:var(--space-lg);border-bottom:var(--edge)}
+.grove header nav{gap:clamp(1rem,2.25vw,2.4rem)}
+.grove header nav a{font-size:.94rem;color:var(--body)}
+.grove header nav a:hover,.grove .tour:hover{color:var(--rust);text-decoration:underline;text-underline-offset:.4em}
+.grove .brand{font-weight:690;letter-spacing:-.055em;font-size:1.55rem;gap:.55rem}
+.grove .brand svg{border-radius:50%;color:var(--lime);background:var(--ink);padding:.44rem;width:2.5rem;height:2.5rem;transform:rotate(-14deg)}
+.grove header .locale{min-width:0;background:transparent;border-color:var(--rule);border-radius:2rem;font-weight:500;padding-inline:.9rem;font-size:.88rem}
+.grove :focus-visible{outline:.18rem solid var(--rust);outline-offset:.2rem}
+.grove .hero{grid-template-columns:46fr 54fr;gap:5%;padding-block:clamp(2.2rem,4.3vw,4.7rem)}
+.grove .copy{padding:0;min-width:0}
+.grove .eyebrow,.grove .disclosure{display:flex;align-items:center;gap:.52rem}
+.grove .eyebrow,.grove #sponsor>small,.grove #campaign>small:first-child,.grove #research>small:first-child,.grove .giftDesk>small{font-size:.76rem;font-weight:660;letter-spacing:.135em;text-transform:uppercase;color:var(--rust)}
+.grove .eyebrow svg{fill:currentColor}
+.grove h1{font-size:clamp(4.5rem,8.35vw,7.9rem);line-height:.96;letter-spacing:-.035em;margin-block:1.1rem;max-width:100%;text-wrap:initial}
+.grove h1 em{font-style:normal;color:var(--rust)}
+.grove .copy p{font-size:clamp(1.025rem,1.38vw,1.2rem);margin-block:1.15rem;max-width:35ch;line-height:1.55}
+.grove .funds{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.48rem;max-width:25rem;margin-block:1.5rem}
+.funds strong{font-size:1.12rem;font-weight:650}
+.grove .funds small{display:inline;font-size:.91rem}
+.funds progress{grid-column:1/-1;width:100%;height:.55rem;appearance:none;background:var(--rule);border:none;border-radius:2rem;overflow:hidden}
+.funds progress::-webkit-progress-bar{background:var(--rule)}
+.funds progress::-webkit-progress-value{background:var(--gold);border-radius:2rem}
+.grove .copy .actions{flex-wrap:wrap;align-items:center;gap:1.3rem}
+.grove .primary,.grove .studio button,.grove .tabs button,.grove article button,.grove .outline{border-radius:2rem;font-weight:560}
+.grove .primary{display:inline-flex;gap:.9rem;align-items:center;padding:.9rem 1.5rem}
+.grove .tour{gap:.32rem}
+.grove .disclosure{font-size:.84rem;margin-top:1rem}
+.portrait{position:relative;min-width:0;isolation:isolate}
+.portrait figure{aspect-ratio:1.12;overflow:hidden;border-radius:45% 45% 2rem 2rem/43% 43% 2rem 2rem;margin:0;position:relative;background:var(--peach)}
+.portrait img{object-fit:cover;object-position:50% 27%;width:100%;height:100%;display:block}
+.portrait .mascot{width:100%;max-width:none;background:var(--leaf)}
+.portrait .mascot canvas,.portrait .mascot img{object-fit:contain;inset:0;margin:auto;max-width:100%;height:100%}
+.portrait .sketch{position:absolute;width:15%;top:4%;left:3%;fill:none;stroke:var(--rust);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-18deg)}
+.grove .viewPet{position:absolute;bottom:1.15rem;left:1.25rem;min-height:2.75rem;padding:.6rem 1rem;display:flex;gap:.45rem;align-items:center;font-weight:590;font-size:.87rem;color:var(--ink);background:var(--paper);border:none;border-radius:2rem;cursor:pointer;box-shadow:0 .25rem 1rem rgb(40 35 10/.12)}
+.grove .viewPet:hover{background:var(--lime)}
+.grove .seal{position:absolute;inset:8% -2% auto auto;background:var(--lime);border:none;aspect-ratio:1;width:clamp(5.4rem,8.2vw,7rem);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.2rem;transform:rotate(11deg);margin:0;padding:0;border-radius:50%;font-size:.77rem;text-transform:uppercase;font-weight:650;letter-spacing:.08em;color:var(--ink);outline:.1rem dashed var(--gold);outline-offset:-.45rem}
+.grove .seal strong{font:400 2.8rem/.95 var(--font-display);letter-spacing:-.02em}
+.grove .pathways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:1.45rem;background:var(--ink);padding:1.5rem 0;margin-bottom:1.45rem}
+.grove .pathways a{gap:1.1rem;padding:.5rem clamp(.95rem,2.4vw,2.25rem);color:var(--lime);min-width:0}
+.grove .pathways a+a{border-left:.0625rem solid rgb(249 255 226/.24)}
+.grove .pathways svg{flex-shrink:0}
+.grove .pathways svg:last-child{margin-left:auto}
+.grove .pathways a:hover strong{color:var(--lime)}
+.grove .pathways strong{font:400 clamp(1.45rem,2.15vw,1.9rem)/1.1 var(--font-display);color:var(--paper)}
+.grove .pathways small{font-size:.84rem;color:rgb(222 231 217);margin-top:.25rem}
+.grove h2{font-size:clamp(2.55rem,4.75vw,4.2rem);letter-spacing:-.03em}
+.grove .studio>p,.grove #campaign>p,.grove .study>p,.grove #benchmark p{max-width:73ch;line-height:1.65}
+.grove .studio .choices button[aria-pressed=true],.grove .tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grove .studio .candidate{padding:1.2rem 1rem;gap:.8rem}
+.grove .candidate:has(.primary){background:var(--leaf);border-radius:var(--curve)}
+.grove .studio .candidate input,.grove .studio .candidate select{border-color:var(--rule)}
+.grove .studio .candidate strong{font-weight:620}
+.grove .studio button:enabled:hover{border-color:var(--ink);box-shadow:0 0 0 .0625rem var(--ink)}
+.grove .studio .pick{background:var(--leaf);padding:1rem;border-radius:var(--curve)}
+.grove .workflow a{border-radius:3rem;background:var(--leaf);color:var(--ink);padding-inline:1rem;text-decoration:none}
+.grove .workflow a:hover{background:var(--lime)}
+.grove .giftDesk,.grove .report,.grove .studio #ledger{background:var(--surface);border:var(--edge);border-radius:1.4rem;padding:clamp(1rem,3vw,2.5rem);margin-block:2rem}
+.grove .giftDesk{background:var(--leaf)}
+.grove .giftDesk h3{margin-block:.8rem}
+.grove .giftSplit,.grove .statement{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr))}
+.grove .giftSplit strong,.grove .statement strong{display:block;font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.45}
+.grove .giftSplit strong:last-child,.grove .statement strong:last-child{color:var(--rust)}
+.grove #benchmark{border-block:var(--edge);margin-block:2rem;padding-block:1rem}
+.grove #benchmark tr:nth-child(even){background:var(--leaf)}
+.grove .scroll{border-radius:var(--curve)}
+.grove .receiptRow{border-top:var(--edge);padding-top:.7rem}
+.grove .studio input,.grove .studio select{font-size:1rem;min-height:2.85rem}
+.grove #campaign img{object-fit:contain;width:auto}
+.grove #campaign .report a,.grove .under{color:var(--gold)}
+.grove .studio details summary{min-height:2.75rem;font-weight:560}
+.grove .studio .choices label{flex:0 1 auto}
+.grove .studio .choices input{max-width:13rem}
+.grove .studio .choices label:has([type=file]){max-width:100%}
+.grove .studio .choices input[type=file]{padding-block:.55rem;max-width:100%}
+.grove .studio .choices.header{align-items:center}
+.grove header .menu{justify-content:center;min-width:2.75rem;min-height:2.75rem}
+@media(max-width:68rem){
+ .grove header{gap:.75rem}
+ .grove header nav{gap:.9rem}
+ .grove header nav a{font-size:.85rem}
+ .grove .pathways a{gap:.65rem}
+ .grove .pathways svg:last-child{display:none}
+ .grove .hero{gap:3%}
+ .grove .primary{padding-inline:1rem}
+ .grove .copy .actions{gap:.7rem}
+}
+@media(max-width:56rem){
+ .grove{width:min(91%,41rem)}
+ .grove header{gap:.5rem;flex-wrap:wrap;padding-block:.8rem}
+ .grove header .brand{flex:1 1 0;font-size:1.24rem;gap:.4rem}
+ .grove header .brand svg{width:2rem;height:2rem;padding:.36rem}
+ .grove header .menu{display:inline-flex;order:3;border:none;padding:.25rem}
+ .grove header nav{display:none;order:4;flex-basis:100%;flex-wrap:wrap;gap:.2rem 1.3rem}
+ .grove header nav[data-open=true]{display:flex}
+ .grove header .locale{font-size:.81rem;width:6.35rem;padding-inline:.35rem;height:2.75rem}
+ .grove .hero{grid-template-columns:minmax(0,1fr);gap:1.4rem;padding-block:1.35rem}
+ .grove .copy{display:contents}
+ .grove .hero{gap:0}
+ .grove .eyebrow{margin:.45rem 0 .2rem}
+ .grove h1{font-size:clamp(3.15rem,11.6vw,5.3rem);margin:.6rem 0 1.15rem;line-height:1.03}
+ .grove h1 br{display:none}
+ .grove h1 br+em{white-space:normal}
+ .grove .portrait{grid-row:3}
+ .grove .portrait figure{aspect-ratio:1.38;border-radius:2rem 2rem 1.2rem 1.2rem}
+ .grove .portrait img{object-position:50% 18%}
+ .grove .seal{inset:-.65rem .6rem auto auto;width:4.8rem;font-size:.62rem}
+ .grove .seal strong{font-size:2.05rem}
+ .grove .sketch{display:none}
+ .grove .viewPet{left:.65rem;bottom:.65rem;font-size:.79rem}
+ .grove .copy p{margin:1rem 0 .25rem;max-width:100%}
+ .grove .funds{margin:.7rem 0 1.1rem;max-width:none}
+ .grove .copy .actions{gap:.9rem}
+ .grove .copy .primary{gap:.4rem}
+ .grove .disclosure{margin:.75rem 0 .45rem}
+ .grove .pathways{grid-template-columns:1fr;padding:.45rem 1rem;gap:0}
+ .grove .pathways a{gap:1rem;padding:.9rem .4rem}
+ .grove .pathways a+a{border:0;border-top:.0625rem solid rgb(249 255 226/.24)}
+ .grove .pathways svg:last-child{display:block}
+ .grove .studio .choices label{flex:1 1 9rem}
+ .grove .studio .choices input{max-width:100%}
+ .grove .studio .candidate{padding:.9rem .4rem}
+}
+@media(max-width:23rem){
+ .grove header .brand{font-size:1.06rem;gap:.25rem}
+ .grove header .brand svg{width:1.7rem;height:1.7rem}
+ .grove header{gap:.25rem}
+ .grove .copy .actions{gap:.4rem;flex-wrap:wrap}
+ .grove .copy .actions a{font-size:.82rem}
+}
+}
+@media print{.grove .pathways,.grove .giftDesk{display:none}}
+@media screen{
+.grove .budgetChart{margin:1.6rem 0;background:var(--leaf);border-radius:1.1rem;padding:clamp(1rem,2.4vw,2rem);display:grid;gap:1rem}
+.grove .budgetChart figcaption{font:400 var(--text-title)/1.2 var(--font-display);color:var(--ink)}
+.grove .budgetChart strong{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.grove .budgetChart .moneyBar{display:flex;border-radius:1rem;overflow:hidden;background:var(--rule);height:.8rem;margin-top:.45rem}
+.moneyBar i{background:var(--rust)}
+.moneyBar i+i{background:var(--gold)}
+.grove .budgetChart p{margin:0}
+.grove .budgetChart small{font-size:.95rem}
+.grove .scroll table{min-width:34rem;width:100%}
+.grove .scroll th{white-space:nowrap}
+.grove .scroll th,.grove .scroll td{padding:.85rem .6rem}
+.grove .scroll th:first-child,.grove .scroll td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;box-shadow:.08rem 0 var(--rule)}
+.grove #benchmark tr:nth-child(even) td:first-child{background:var(--leaf)}
+.grove .backHome{position:fixed;inset:auto 1rem 1rem auto;background:var(--ink);color:var(--paper);width:2.8rem;height:2.8rem;justify-content:center;border-radius:50%;z-index:5;box-shadow:0 .2rem .65rem rgb(30 50 30/.22)}
+.grove .backHome svg{transform:rotate(-90deg)}
+.grove .giftDesk .primary:disabled{background:var(--surface);color:var(--muted);border-color:var(--rule)}
+@media(max-width:56rem){
+ :lang(ms) .grove header .locale{width:8.3rem;font-size:.77rem}
+ :lang(ms) .grove .seal{width:5.2rem;font-size:.57rem;letter-spacing:.03em}
+ .grove .giftSplit{grid-template-columns:1fr 1fr;gap:.7rem}
+ .grove .giftSplit strong:last-child{grid-column:1/-1;border-top:var(--edge);padding-top:.6rem}
+ .grove .backHome{right:.4rem;bottom:.5rem;width:2.75rem}
+}
+@media(max-width:22rem){
+ :lang(ms) .grove header .brand{font-size:.95rem}
+ :lang(ms) .grove header .brand svg{width:1.4rem;height:1.4rem;padding:.2rem}
+ :lang(ms) .grove header .locale{width:7.65rem;font-size:.74rem}
+}
+}
+@media print{.grove .backHome{display:none}}
+.grove .chartKey{display:flex;align-items:center;gap:.5rem 1.1rem;flex-wrap:wrap}
+.grove .chartKey small{display:inline-flex;gap:.42rem;align-items:center}
+.grove .chartKey small::before{content:'';width:.8rem;height:.8rem;background:var(--rust);border-radius:50%}
+.grove .chartKey small:nth-child(2)::before{background:var(--gold)}
+.grove .chartKey small:nth-child(3)::before{background:var(--rule);border:.06rem solid var(--field)}
+.grove .candidate h3{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.55rem;font-size:clamp(1.35rem,2vw,2rem)}
+.grove .candidate h3 small{grid-column:2;font-size:.82rem}
+.grove .petFace{grid-row:1/3;width:2.65rem}
+@media(min-width:68.01rem){
+.grove .studio .candidate{grid-template-columns:1.46fr 1fr repeat(4,.87fr) 1.3fr 1.32fr}
+.grove .studio .candidate button{padding-inline:.3rem}
+}
+@media(max-width:30rem){.grove .petFace{width:2rem}}
+.grove .case9,.grove .thanks9{margin-block:1.5rem;padding:clamp(1rem,2vw,1.85rem);border:var(--edge);border-radius:1.4rem;background:var(--surface)}
+.grove .case9 h3,.grove .thanks9 h3{margin-top:.5rem}
+.grove .case9>small:first-child{color:var(--rust);text-transform:uppercase;font-weight:650;letter-spacing:.09em}
+.grove .case9 code{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.grove #evaluation{background:var(--leaf);scroll-margin-top:2rem}
+.grove #evaluation .scroll{background:var(--surface)}
+.grove #evaluation .statement{align-items:end}
+.grove #evaluation label{max-width:100%}
+.grove #evaluation .choices label{flex:1 1 10rem}
+.grove .gallery9 button{border-radius:1rem;padding:.3rem}
+.grove .gallery9 img{width:7rem;aspect-ratio:1;object-fit:cover}
+.grove .thanks9{border-left:.35rem solid var(--gold)}
+@media(prefers-reduced-motion:no-preference){.grove progress::-webkit-progress-value{transition:width .36s ease-out}.grove .thanks9{animation:thank9 .32s ease-out}}
+@keyframes thank9{from{opacity:0;transform:translateY(.55rem)}to{opacity:1;transform:none}}

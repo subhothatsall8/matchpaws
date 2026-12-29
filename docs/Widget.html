@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MatchPaws V11</title>
+<style>body{font:17px/1.55 system-ui;color:#123f34;background:#faf7ee;max-width:35rem;margin:auto;padding:5%}label{display:block;margin:8px 0}input,select{font:inherit;max-width:100%;box-sizing:border-box;padding:9px;border-radius:10px;border:1px solid #587467;width:100%}output{display:block;padding:1rem;background:#174735;color:white;border-radius:18px}h1{font:36px Georgia}</style>
+<h1>MatchPaws · V11</h1><select id=l aria-label="Language"><option value=en>English</option><option value=ms>Bahasa Melayu</option></select>
+<p></p><label><span></span><input maxlength=40 value="Luna"></label>
+<label><span></span><select id=s><option value=dog>Dog</option><option value=cat>Cat</option></select></label>
+<div></div><output aria-live=polite></output><script>// Conditional on total gifts under the null, the matched count is hypergeometric.
+function tail(n,a,b){
+ if(!n||b<=Math.max(0,a+b-n))return 1
+ const s=a+b,center=Math.floor(s/2)
+ let mass=1,upper=center>=b?1:0,w=1
+ for(let k=center;k<Math.min(s,n);k++){
+  w*=(n-k)*(s-k)/((k+1)*(n-s+k+1))
+  mass+=w
+  if(k+1>=b)upper+=w
+  if(w===0)break
+ }
+ w=1
+ for(let k=center;k>Math.max(0,s-n);k--){
+  w*=k*(n-s+k)/((n-k+1)*(s-k+1))
+  mass+=w
+  if(k-1>=b)upper+=w
+  if(w===0)break
+ }
+ return Math.min(1,upper/mass)
+}
+
+function estimate(row,pet){
+ if(!Array.isArray(row)||row.length!==5)return null
+ const [kind,months,size,without,withOffer]=row
+ const ok=(x,max)=>['string','number'].includes(typeof x)&&String(x).trim()!==''&&Number.isInteger(+x)&&+x>=0&&+x<=max
+ if(!['cat','dog'].includes(kind)||!ok(months,255)||!ok(size,100000)||!ok(without,+size)||!ok(withOffer,+size))return null
+ const risk=pet.table[kind][pet.age_max.findIndex(c=>+months<=c)]
+ const n=+size,p=(+without+1)/(n+10),q=(+withOffer+1)/(n+10)
+ const gain=q-p, floor=gain-.84*Math.sqrt((p*(1-p)+q*(1-q))/(n+11))
+ const pValue=tail(n,+without,+withOffer)
+ return {risk,gain,floor,q,pValue,priority:pValue<=.05/3&&n>=8&&floor>.005?floor/q*(.75+.25*risk):0}
+}
+
+const pet={"age_max": [2, 5, 11, 35, 255], "table": {"dog": [0.14900233, 0.29335448, 0.40433279, 0.41122934, 0.34039501], "cat": [0.11016835, 0.21051957, 0.35065283, 0.42498821, 0.41060693]}}
+const el=x=>document.querySelector(x),lang=el('#l'),species=el('#s')
+el('div').innerHTML=[48,60,1,14].map(x=>'<label><span></span><input type=number min=0 required value='+x+'></label>').join('')
+lang.value='en'
+function render(){
+ const ms=lang.value==='ms',t=(x,y)=>ms?y:x
+ document.documentElement.lang=lang.value;lang.setAttribute('aria-label',t('Language','Bahasa'))
+ species.options[0].text=t('Dog','Anjing');species.options[1].text=t('Cat','Kucing')
+ document.querySelectorAll('span').forEach((e,i)=>e.textContent=t(['Rescue name','Species','Age in months','Visitors per group','Gifts without matching','Gifts with matching'],['Nama haiwan','Spesies','Umur dalam bulan','Pelawat setiap kumpulan','Derma tanpa padanan','Derma dengan padanan'])[i])
+ el('p').textContent=t('Fictional listing · trial check only. No payment.','Profil rekaan · semakan ujian sahaja. Tiada bayaran.')
+ const [name,...v]=Array.from(document.querySelectorAll('input'),e=>e.value)
+ const score=estimate([species.value,...v],pet)
+ el('output').textContent=!score||!name.trim()?t('Check the inputs.','Semak input.') : name+' · '+(score.priority?t('Trial qualifies. Check sponsor funds.','Ujian layak. Semak baki penaja.'):t('Pause matching','Tangguhkan padanan'))+' · p = '+score.pValue.toPrecision(3)
+}
+document.addEventListener('input',render);document.addEventListener('change',render);render()
+</script></html>

@@ -1,0 +1,14 @@
+{
+  "input_sha256": "b92e53c28a46db15add7fe51b12da27ce9853a84b26f45b268278a236a49a4c6",
+  "fold_sha256": "4ed62c8adccb42b051db36fae3c7d8d2c2c0ca021d8940b23aa914bef59bd461",
+  "fold_sizes": [
+    2313,
+    2313,
+    2313,
+    2313,
+    2313
+  ],
+  "groups": 4305,
+  "seed": 1307,
+  "scores_sha256": "e355876abdb6cd3c015046bc05ce3cdd0d79666c29970ba403a8f503b6ee4259"
+}

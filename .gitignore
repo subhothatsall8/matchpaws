@@ -9,3 +9,7 @@ MatchPaws.html
 dist-edge/
 *.log
 *.url
+
+v11/test/
+v11/fixtures.json
+/Widget.html
