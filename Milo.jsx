@@ -91,8 +91,8 @@ function build(canvas){
  canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerleave',reset);media.addEventListener('change',draw)
  return ()=>{canvas.removeEventListener('pointerenter',greet);resize.disconnect();observe.disconnect();cancelAnimationFrame(frame);media.removeEventListener('change',draw);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerleave',reset);scene.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});renderer.dispose()}
 }
-export default function Milo(){
+export default function Milo({ms}){
  const ref=useRef(),[failed,fallback]=useState(false)
  useEffect(()=>{try{return build(ref.current)}catch{fallback(true)}},[])
- return <figure className="mascot">{failed?<img src="./milo.png" alt="Orange cat with a gold paw token"/>:<canvas onWebGLContextLost={()=>fallback(true)} ref={ref} aria-label="A cat holding a sponsor token. Move your pointer to turn its head."/>}</figure>
+ return <figure className="mascot">{failed?<img src="./milo.png" alt={ms?'Kucing jingga dengan token tapak kaki emas':'Orange cat with a gold paw token'}/>:<canvas onWebGLContextLost={()=>fallback(true)} ref={ref} aria-label={ms?'Kucing memegang token penaja. Gerakkan penuding untuk memusingkan kepalanya.':'A cat holding a sponsor token. Move your pointer to turn its head.'}/>}</figure>
 }

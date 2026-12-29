@@ -183,3 +183,9 @@ main .studio button.primary:enabled{background:var(--gold);color:var(--paper)}
 .studio .eventRow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:1rem 0;border-top:var(--edge);gap:.8rem}
 .studio .eventRow small{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
 .studio .roundReport summary{color:var(--gold)}
+
+header .locale{font:inherit;font-size:.92rem;width:auto;min-width:7rem;min-height:2.8rem;padding-inline:.55rem;cursor:pointer}
+header .locale:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+:lang(ms) header nav{flex-wrap:wrap}
+@media(max-width:68rem){header{flex-wrap:wrap}header nav{flex-wrap:wrap}}
+@media(max-width:32rem){header .locale{margin-left:auto}header .brand{flex:1 0 55%}header nav{flex-basis:100%}}

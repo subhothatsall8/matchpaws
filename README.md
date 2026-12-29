@@ -39,3 +39,7 @@ From PowerShell with Node 24, npm ci and then ./edge-build.ps1. Run npx wrangler
 Open the sponsor dashboard and choose **Review matches and refunds** below the five recent gifts. Search by exact reference to reverse an older match. The allocation bars and event balances always cover the entire current round. Export all events before clearing the round. Tied timestamps suppress intermediate balances. Only simulated gifts and refunds are included. There is no bank verification, immutable audit log or recovery after reset.
 
 Run `node audit-test.mjs` for budget consistency checks. Run `npx playwright test audit.spec.cjs --workers=2` for phone and desktop checks. The design draws on the public discussion of replay and constrained matching in [PawDays](https://www.kaggle.com/code/ericzdy/pawdays-matching-care-days-for-long-wait-pets) and [Matchlight R3](https://www.kaggle.com/code/zaifei27/matchlight-r3-auditable-shelter-sponsor-matching). The implementation uses MatchPaws round records.
+
+## Language selector
+
+Every fresh load starts in English. Select Bahasa Melayu in the header to switch the interface, including the simulator, research panels, budget controls and ledger. Switching keeps the current round. Reloading returns to English. CSV field names and external resources keep their original formats.

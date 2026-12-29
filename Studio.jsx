@@ -1,3 +1,4 @@
+import {display} from './language.js'
 import RoundHistory from './RoundHistory.jsx'
 import React,{useState,useEffect} from 'react'
 import pet from './pet.json'
@@ -43,7 +44,7 @@ export default function Studio({api,csrf,ms}){
      const cmd={type,rev:b.rev,...fields}
      const result=api?await api('board',cmd,csrf):available?await navigator.locks.request(key,()=>local(cmd)):local(cmd)
      set(prev=>!api&&prev.rev>result.board.rev?prev:result.board)
-     say(result.error||({give:t('Gift matched.','Padanan direkod.'),refund:t('Reversed. Credit restored.','Kredit dipulangkan.'),new:t('New round started.','Pusingan baharu.')}[type]||''))
+     say(result.error||({give:'Gift matched.',refund:'Reversed. Credit restored.',new:'New round started.'}[type]||''))
    }catch(e){say(e.message)}
    finally{busy(false)}
  }
@@ -75,8 +76,8 @@ export default function Studio({api,csrf,ms}){
  <p className="pick" role="status">{!ok?t('Check ages (0–255 months), visitors (1–100,000) and gift counts.','Semak umur, pelawat dan derma.'):b.paused?t('Matching paused','Padanan dijeda'):left===0?t('Budget exhausted','Bajet habis'):lead<0?t('No clear gain. Run a randomized trial.','Tiada kesan jelas. Jalankan ujian rawak.'):t('Suggested match: ','Cadangan: ')+names[lead]+' · '+t('priority score ','skor ')+scores[lead].priority.toFixed(4)}</p>
  <RoundHistory board={b} names={names} t={t} blocked={blocked} refund={id=>action('refund',{id})}/>
  <details><summary>{t('How the ranking works','Cara keutamaan dikira')}</summary>
- <p>PetFinder.my historical listings estimate the chance of no recorded adoption in 100 days. We multiply this risk by the positive part of a conservative response estimate from the trial you entered. Add one success and one failure per arm, then subtract 1.96 standard errors from the rate difference. This ranking is a heuristic. A person decides where to match.</p>
- <p>{pet.n.toLocaleString('en-US')} single animals · {pet.groups} rescue accounts · grouped AUC {pet.auc.toFixed(3)} ({pet.auc_ci.map(x=>x.toFixed(3)).join(' – ')}) · age alone {pet.age_auc.toFixed(3)}. Waiting time cannot predict whether someone will give.</p></details>
+ <p>{t('PetFinder.my historical listings estimate the chance of no recorded adoption in 100 days. We multiply this risk by the positive part of a conservative response estimate from the trial you entered. Add one success and one failure per arm, then subtract 1.96 standard errors from the rate difference. This ranking is a heuristic. A person decides where to match.','Rekod lama PetFinder.my digunakan untuk menganggar kebarangkalian tiada pengambilan direkodkan dalam 100 hari. Risiko ini didarab dengan bahagian positif anggaran respons konservatif daripada percubaan anda. Tambah satu kejayaan dan satu kegagalan bagi setiap kumpulan, kemudian tolak 1.96 ralat piawai daripada perbezaan kadar. Kedudukan ini hanya panduan. Manusia menentukan padanan akhir.')}</p>
+ <p>{pet.n.toLocaleString('en-US')}{t(' single animals · ',' haiwan individu · ')}{pet.groups}{t(' rescue accounts · grouped AUC ',' akaun penyelamat · AUC berkumpulan ')}{pet.auc.toFixed(3)} ({pet.auc_ci.map(x=>x.toFixed(3)).join(' – ')}){t(' · age alone ',' · umur sahaja ')}{pet.age_auc.toFixed(3)}{t('. Waiting time cannot predict whether someone will give.','. Tempoh menunggu tidak dapat meramalkan derma seseorang.')}</p></details>
  <section id="ledger">
  <h3>{t('Sponsor balance','Baki penaja')}</h3>
  <progress value={spent} max={b.cap}/>
@@ -88,21 +89,21 @@ export default function Studio({api,csrf,ms}){
  <button onClick={()=>action('read')} disabled={blocked}>{t('Refresh','Muat semula')}</button>
  <a className="under" download="matchpaws-demo.csv" href={'data:text/csv;charset=utf-8,'+encodeURIComponent(rows.join('\n'))}>{t('Export CSV','Eksport CSV')}</a>
  </section>
- <p role="status" className="pick">{msg||t('One RM10 match per reference. Reuse a number to test duplicate protection.','Satu padanan bagi setiap rujukan. Cuba nombor sama untuk menguji sekatan.')}</p>
+ <p role="status" className="pick">{msg?display(msg,ms):t('One RM10 match per reference. Reuse a number to test duplicate protection.','Satu padanan bagi setiap rujukan. Cuba nombor sama untuk menguji sekatan.')}</p>
  {b.rows.slice(-5).reverse().map(r=><section className="line" key={r.id}><b>#{r.id} · {names[r.pet]}</b>{r.refund?t('Reversed','Dipulangkan'):<><strong>RM10 + RM10</strong><button disabled={blocked} onClick={()=>action('refund',{id:r.id})}>{t('Refund','Pulangkan')}</button></>}</section>)}
  <details><summary>{t('Start another budget or plan monthly support','Bajet baharu atau sokongan bulanan')}</summary>
  <section className="choices"><label>{t('Monthly RM','RM sebulan')}<input type="number" value={cap} onChange={e=>limit(e.target.value)}/></label><label>{t('Months','Bulan')}<input type="number" value={months} onChange={e=>term(e.target.value)}/></label>
- <strong>{valid(cap,10,3000)&&+cap%10===0&&valid(months,1,12)?'RM'+cap*months+' / '+months+' mo':'RM10–3000 × 1–12'}</strong>
+ <strong>{valid(cap,10,3000)&&+cap%10===0&&valid(months,1,12)?'RM'+cap*months+' / '+months+t(' mo',' bulan'):'RM10–3000 × 1–12'}</strong>
  <button disabled={blocked||!valid(cap,10,3000)||+cap%10!==0} onClick={()=>{action('new',{cap:+cap});num(1)}}>{t('Clear round & set monthly cap','Kosongkan dan tetapkan had')}</button></section></details>
  <small>{api?t('Server rehearsal. Use fictional data only. Each session lasts up to six hours. Reset clears the board. No payments.','Simulasi pelayan. Data rekaan sahaja. Sesi sehingga enam jam. Tetapan semula mengosongkan papan. Tiada bayaran.'):t('Rehearsal only. A new round clears this ledger. Export first. Browser records can be edited locally. No identity or payment verification.','Simulasi sahaja. Eksport sebelum memulakan pusingan baru. Rekod boleh diubah. Tiada pengesahan bayaran.')}</small>
  </section>
- <details id="proof"><summary>Adaptive trial results · 300 runs per audience</summary>
- <p>Separate simulated pilots, then 1,000 new visits with RM300 per policy. When evidence is weak, use random offers. Figures show donor RM without sponsor money.</p>
- <section className="scroll"><table><thead><tr><th>Audience</th><th>Random</th><th>Fixed vet</th><th>Adaptive</th><th>Fallbacks</th></tr></thead><tbody>{['Stable','Shifted','Flat','Adverse'].map(m=><tr key={m}><td>{m}</td>{[1,2,5].map(i=><td key={i}>{trials[m].donor[i]}</td>)}<td>{trials[m].fallback}/300</td></tr>)}</tbody></table></section></details>
- <details id="history"><summary>Real donor evidence · 1:1 matching</summary>
- <p>US mailing experiment, held-out data. These groups describe past donors. They do not set animal priorities.</p>
- <label>Months since last gift<select value={segment} onChange={e=>pick(+e.target.value)}>{field.segments.map((s,i)=><option key={s.key} value={i}>{s.label}</option>)}</select></label>
- <p>Change per letter USD {group.test.usd_delta.toFixed(3)} · 95% interval {group.test.usd_ci.map(v=>v.toFixed(3)).join(' to ')}. Best training segment versus random on held-out letters: USD {field.vs_random.usd_delta.toFixed(3)} ({field.vs_random.usd_ci.map(v=>v.toFixed(3)).join(' to ')}).</p>
- <p>Separate outreach question, using the same study’s control arm. With room to contact 20%, response in the ranked group was {pct(outreach.top_rate)} versus {pct(outreach.random_rate)} under random selection. This measures past responses, not gains from sending a letter.</p></details>
+ <details id="proof"><summary>{t('Adaptive trial results · 300 runs per audience','Keputusan percubaan adaptif · 300 simulasi setiap kumpulan')}</summary>
+ <p>{t('Separate simulated pilots, then 1,000 new visits with RM300 per policy. When evidence is weak, use random offers. Figures show donor RM without sponsor money.','Selepas simulasi awal berasingan, setiap strategi menerima 1,000 lawatan baharu dan RM300. Gunakan tawaran rawak jika bukti lemah. Angka menunjukkan derma dalam RM tanpa dana penaja.')}</p>
+ <section className="scroll"><table><thead><tr><th>{t('Audience','Kumpulan')}</th><th>{t('Random','Rawak')}</th><th>{t('Fixed vet','Rawatan tetap')}</th><th>{t('Adaptive','Adaptif')}</th><th>{t('Fallbacks','Pilihan sandaran')}</th></tr></thead><tbody>{['Stable','Shifted','Flat','Adverse'].map(m=><tr key={m}><td>{display(m,ms)}</td>{[1,2,5].map(i=><td key={i}>{trials[m].donor[i]}</td>)}<td>{trials[m].fallback}/300</td></tr>)}</tbody></table></section></details>
+ <details id="history"><summary>{t('Real donor evidence · 1:1 matching','Bukti penderma sebenar · padanan 1:1')}</summary>
+ <p>{t('US mailing experiment, held-out data. These groups describe past donors. They do not set animal priorities.','Eksperimen surat di AS menggunakan data ujian yang diasingkan. Kumpulan ini menggambarkan penderma terdahulu dan tidak menentukan keutamaan haiwan.')}</p>
+ <label>{t('Months since last gift','Bulan sejak derma terakhir')}<select value={segment} onChange={e=>pick(+e.target.value)}>{field.segments.map((s,i)=><option key={s.key} value={i}>{ms?s.label.replace('months','bulan'):s.label}</option>)}</select></label>
+ <p>{t('Change per letter USD ','Perubahan setiap surat dalam USD ')}{group.test.usd_delta.toFixed(3)}{t(' · 95% interval ',' · julat 95% ')}{group.test.usd_ci.map(v=>v.toFixed(3)).join(t(' to ',' hingga '))}{t('. Best training segment versus random on held-out letters: USD ','. Segmen latihan terbaik berbanding pemilihan rawak pada surat ujian: USD ')}{field.vs_random.usd_delta.toFixed(3)} ({field.vs_random.usd_ci.map(v=>v.toFixed(3)).join(t(' to ',' hingga '))}).</p>
+ <p>{t('Separate outreach question, using the same study’s control arm. With room to contact 20%, response in the ranked group was ','Analisis berasingan menggunakan kumpulan kawalan kajian yang sama. Dengan had menghubungi 20%, kadar respons kumpulan mengikut kedudukan ialah ')}{pct(outreach.top_rate)}{t(' versus ',' berbanding ')}{pct(outreach.random_rate)}{t(' under random selection. This measures past responses, not gains from sending a letter.',' untuk pemilihan rawak. Ini mengukur respons lalu, bukan kesan menghantar surat.')}</p></details>
  </section>
 }
